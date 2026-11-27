@@ -108,6 +108,8 @@ func main() {
 
 	r.Handle("/mcp/sse", sseMiddleware(sse.SSEHandler()))
 	r.Handle("/mcp/message", sse.MessageHandler())
+	// Streamable HTTP transport (claude.ai connectors, current MCP clients)
+	r.Handle("/mcp", server.NewStreamableHTTPServer(mcpSrv, server.WithStateLess(true)))
 
 	log.Println("Setting up SPA handler...")
 

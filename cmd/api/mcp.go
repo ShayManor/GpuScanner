@@ -12,7 +12,7 @@ import (
 )
 
 func fetchCatalogue(order string) ([]GPU, error) {
-	url := fmt.Sprintf("https://gpufindr.com/gpus?sort=%s", order)
+	url := fmt.Sprintf("https://gpufindr.com/gpus?sort=%s&limit=1000", order)
 	resp, err := http.Get(url)
 	if err != nil {
 		return nil, err
@@ -113,7 +113,7 @@ func fetchHandler(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolRe
 	for _, g := range gpus {
 		if g.Id == id {
 			js, _ := json.Marshal(g)
-			return mcp.NewToolResultStructured(json.RawMessage(js), ""), nil
+			return mcp.NewToolResultStructured(json.RawMessage(js), string(js)), nil
 		}
 	}
 	return mcp.NewToolResultError(fmt.Sprintf("GPU %s not found", id)), nil
