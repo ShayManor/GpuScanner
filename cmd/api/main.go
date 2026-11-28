@@ -51,6 +51,12 @@ func main() {
 		w.Write([]byte("OK"))
 	})
 
+	// MCP Registry proof of domain ownership for the com.gpufindr namespace (public key only).
+	r.Get("/.well-known/mcp-registry-auth", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/plain; charset=utf-8")
+		w.Write([]byte("v=MCPv1; k=ed25519; p=Cl6/m2kTuFYpCAgQ/sgJPRisxQRqIblJvbePzKBpVm8=\n"))
+	})
+
 	log.Println("Setting up gpus handler...")
 
 	r.Get("/gpus", getHandler)

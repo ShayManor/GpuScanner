@@ -5,11 +5,17 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
+	"slices"
 	"strings"
 
 	"github.com/mark3labs/mcp-go/mcp"
 )
+
+// sortColumns are the GPU columns search_gpus accepts in order_by.
+var sortColumns = []string{"total_cost_ph", "gpu_cost_ph", "score", "score_dollar_ph", "flops_per_dollar_ph",
+	"total_flops", "vram_mb", "num_gpus", "gpu_mem_bw_gbps", "reliability", "name", "location", "source", "updated_at"}
 
 func fetchCatalogue(order string) ([]GPU, error) {
 	url := fmt.Sprintf("https://gpufindr.com/gpus?sort=%s&limit=1000", order)
@@ -18,6 +24,10 @@ func fetchCatalogue(order string) ([]GPU, error) {
 		return nil, err
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusOK {
+		b, _ := io.ReadAll(io.LimitReader(resp.Body, 500))
+		return nil, fmt.Errorf("catalogue returned %s: %s", resp.Status, strings.TrimSpace(string(b)))
+	}
 
 	var list []GPU
 	if err := json.NewDecoder(resp.Body).Decode(&list); err != nil {
@@ -42,6 +52,12 @@ func searchHandler(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolR
 	offset := req.GetInt("offset", 0)
 	if offset < 0 {
 		offset = 0
+	}
+
+	col, dir, _ := strings.Cut(order, ".")
+	if !slices.Contains(sortColumns, col) || (dir != "asc" && dir != "desc") {
+		return mcp.NewToolResultError(fmt.Sprintf("invalid order_by %q: use <column>.asc or <column>.desc, where column is one of %s",
+			order, strings.Join(sortColumns, ", "))), nil
 	}
 
 	gpus, err := fetchCatalogue(order)

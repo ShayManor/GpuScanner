@@ -12,6 +12,39 @@ GpuScanner is a multi-component Go application that:
 - Automatically generates and publishes blog content about GPU market trends
 - Integrates with MCP (Model Context Protocol) for AI-powered interactions
 
+## MCP Server
+
+GPU Finder runs a hosted, read-only MCP server with live cloud GPU rental offers. Nothing needs to be cloned, built or installed, and no API key is required: point your MCP client at the URL below.
+
+- Endpoint: `https://gpufindr.com/mcp` (Streamable HTTP)
+- Legacy SSE endpoint: `https://gpufindr.com/mcp/sse`
+
+**Cline:** add this to `cline_mcp_settings.json`:
+
+```json
+{
+  "mcpServers": {
+    "gpu-finder": {
+      "type": "streamableHttp",
+      "url": "https://gpufindr.com/mcp"
+    }
+  }
+}
+```
+
+**Claude (claude.ai, Desktop):** Settings → Connectors → Add custom connector, URL `https://gpufindr.com/mcp`.
+
+**Claude Code:** `claude mcp add --transport http gpu-finder https://gpufindr.com/mcp`
+
+**Cursor** (`~/.cursor/mcp.json`): `{"mcpServers": {"gpu-finder": {"url": "https://gpufindr.com/mcp"}}}`
+
+Tools:
+
+- `search_gpus`: search offers by GPU model, location, max price per hour and min score; sort by price, score or value.
+- `fetch_gpu`: get the full record of one offer by id.
+
+Setup guides and the tool reference are at https://gpufindr.com/mcp.html, and the privacy policy is at https://gpufindr.com/privacy.html.
+
 ## Architecture
 
 The project is organized into several key components:
