@@ -76,6 +76,8 @@ func main() {
 	mcpSrv.AddTool(
 		mcp.NewTool("search_gpus",
 			mcp.WithDescription("Search gpufindr catalogue by name/region/price"),
+			mcp.WithReadOnlyHintAnnotation(true),
+			mcp.WithDestructiveHintAnnotation(false),
 			mcp.WithString("query", mcp.Description("substring to match in GPU name. * for any.")),
 			mcp.WithString("region", mcp.Description("exact region code, e.g. us-south-1, * for any")),
 			mcp.WithNumber("max_price", mcp.Description("max USD per-hour price. -1 for any.")),
@@ -91,6 +93,8 @@ func main() {
 	mcpSrv.AddTool(
 		mcp.NewTool("fetch_gpu",
 			mcp.WithDescription("Fetch a single GPU offer by id"),
+			mcp.WithReadOnlyHintAnnotation(true),
+			mcp.WithDestructiveHintAnnotation(false),
 			mcp.WithString("id", mcp.Required(), mcp.Description("ID returned from search")),
 		),
 		fetchHandler,

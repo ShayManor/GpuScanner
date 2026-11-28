@@ -1,0 +1,6 @@
+[Unit]
+Description=GPU Finder deploy (when main has a new commit)
+
+[Service]
+Type=oneshot
+ExecStart=%h/gpuscanner/deploy/minipc/deploy-on-push.sh

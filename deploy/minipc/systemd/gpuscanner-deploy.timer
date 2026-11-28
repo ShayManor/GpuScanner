@@ -1,0 +1,9 @@
+[Unit]
+Description=Check every 2 minutes whether main has a new commit to deploy
+
+[Timer]
+OnCalendar=*:0/2
+Persistent=true
+
+[Install]
+WantedBy=timers.target
