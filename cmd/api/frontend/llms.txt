@@ -1,0 +1,19 @@
+# GPU Finder
+
+> GPU Finder (gpufindr.com) compares live cloud GPU rental prices across about a dozen providers, including Vast.ai, RunPod, Lambda, Akash and Lium. Offers are refreshed at least every two hours. Data is free to read with no API key.
+
+## MCP server
+
+- [MCP endpoint](https://gpufindr.com/mcp): Streamable HTTP, no authentication. Tools: `search_gpus` (filter by GPU model, location, max price and min score; sort by price, score or value) and `fetch_gpu` (one offer by id). Older SSE clients can use https://gpufindr.com/mcp/sse.
+
+## REST API
+
+- [API docs](https://gpufindr.com/docs/index.html): OpenAPI/Swagger reference.
+- [GET /gpus](https://gpufindr.com/gpus?sort=total_cost_ph.asc&limit=20): JSON array of offers. Query parameters: `source`, `name` (exact model), `location` (substring), `max_price`, `min_flopsd`, `sort` (column.direction, e.g. `total_cost_ph.asc`), `limit` (up to 1000), `offset`.
+- [GET /gpus/count](https://gpufindr.com/gpus/count): number of offers currently listed.
+
+## Pages
+
+- [Search](https://gpufindr.com/search.html): browse and filter all offers.
+- [Blog](https://gpufindr.com/blog.html): daily posts on GPU rental prices.
+- [About](https://gpufindr.com/about.html): what GPU Finder is and how to choose a GPU for AI and ML workloads.

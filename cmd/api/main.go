@@ -75,16 +75,20 @@ func main() {
 	// search_gpus
 	mcpSrv.AddTool(
 		mcp.NewTool("search_gpus",
-			mcp.WithDescription("Search gpufindr catalogue by name/region/price"),
+			mcp.WithDescription("Search live cloud GPU rental offers from about a dozen providers (Vast.ai, RunPod, Lambda, Akash, Lium and others), refreshed at least every two hours. "+
+				"Use it to find the cheapest or best-value GPU for a workload, or to compare prices for a GPU model across providers. "+
+				"Returns a count of matching offers and a JSON array; each offer has id, name, num_gpus, vram_mb, total_cost_ph (USD per hour for the whole offer), "+
+				"location, source (provider), reliability, CPU, RAM, disk and network details, and score."),
+			mcp.WithTitleAnnotation("Search GPU offers"),
 			mcp.WithReadOnlyHintAnnotation(true),
 			mcp.WithDestructiveHintAnnotation(false),
-			mcp.WithString("query", mcp.Description("substring to match in GPU name. * for any.")),
-			mcp.WithString("region", mcp.Description("exact region code, e.g. us-south-1, * for any")),
-			mcp.WithNumber("max_price", mcp.Description("max USD per-hour price. -1 for any.")),
-			mcp.WithNumber("min_score", mcp.Description("Min score for performance/efficiency. 0 for any.")),
-			mcp.WithString("order_by", mcp.Description("Column to order by (Ex: score.desc, gpu_cost_ph.asc)")),
-			mcp.WithNumber("limit", mcp.Description("max rows to return (default 50, max 200)")),
-			mcp.WithNumber("offset", mcp.Description("starting row (default 0)")),
+			mcp.WithString("query", mcp.Description("Case-insensitive substring of the GPU model name, e.g. \"H100\", \"A100\", \"4090\". Omit or \"*\" for any model.")),
+			mcp.WithString("region", mcp.Description("Exact match on the offer's location field; formats vary by provider (e.g. \"California, US\", \"us-southeast-1\"). Omit or \"*\" for any location.")),
+			mcp.WithNumber("max_price", mcp.Description("Maximum total_cost_ph in USD per hour. Omit, 0 or -1 for no limit.")),
+			mcp.WithNumber("min_score", mcp.Description("Minimum score, 0 to 100, combining GPU compute, memory bandwidth, VRAM, GPU count, reliability, CPU and RAM. Omit or 0 for any.")),
+			mcp.WithString("order_by", mcp.Description("Sort as column.direction. total_cost_ph.asc is cheapest first, score.desc is most capable first, score_dollar_ph.desc is best score per dollar. Default updated_at.desc.")),
+			mcp.WithNumber("limit", mcp.Description("Maximum offers to return (default 50, max 200).")),
+			mcp.WithNumber("offset", mcp.Description("Number of matching offers to skip, for paging (default 0).")),
 		),
 		searchHandler,
 	)
@@ -92,10 +96,11 @@ func main() {
 	// fetch_gpu
 	mcpSrv.AddTool(
 		mcp.NewTool("fetch_gpu",
-			mcp.WithDescription("Fetch a single GPU offer by id"),
+			mcp.WithDescription("Get the full record of one GPU rental offer by its id, as returned by search_gpus."),
+			mcp.WithTitleAnnotation("Get GPU offer"),
 			mcp.WithReadOnlyHintAnnotation(true),
 			mcp.WithDestructiveHintAnnotation(false),
-			mcp.WithString("id", mcp.Required(), mcp.Description("ID returned from search")),
+			mcp.WithString("id", mcp.Required(), mcp.Description("Offer id from a search_gpus result.")),
 		),
 		fetchHandler,
 	)

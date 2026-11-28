@@ -12,6 +12,11 @@ mkdir -p "$(dirname "$STAMP")"
 sha=$(git ls-remote "$REPO" refs/heads/main | cut -f1)
 [ -n "$sha" ] || { echo "skip: could not reach GitHub"; exit 0; }
 [ "$sha" = "$(cat "$STAMP" 2>/dev/null)" ] && exit 0
+
+# A full disk crash-loops the Postgres containers on this box, so never build
+# with less than 3 GB free.
+free_kb=$(df -Pk "$HOME" | awk 'NR == 2 { print $4 }')
+[ "$free_kb" -ge 3000000 ] || { echo "skip: only $((free_kb / 1024)) MB free, not building"; exit 1; }
 echo "deploying $sha"
 
 tmp=$(mktemp -d)
