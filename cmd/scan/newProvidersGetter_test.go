@@ -96,8 +96,8 @@ func TestParseNosana(t *testing.T) {
 	if a4.Name != "RTX A4000" || a4.NumGPUs != 1 || a4.Vram != 16*1024 { // no metadata: the A4000's only size
 		t.Errorf("A4000 market = %s x%d %dMB", a4.Name, a4.NumGPUs, a4.Vram)
 	}
-	if six.Url != "https://dashboard.nosana.com/markets/addr6x" || six.Source != "nosana" {
-		t.Errorf("url/source = %q/%q", six.Url, six.Source)
+	if six.Url != "https://dashboard.nosana.com/markets/addr6x" || six.Source != "nosana" || six.Location != "Global" {
+		t.Errorf("url/source/location = %q/%q/%q", six.Url, six.Source, six.Location)
 	}
 }
 

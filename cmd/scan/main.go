@@ -10,6 +10,7 @@ import (
 	"net/url"
 	"os"
 	"strings"
+	"time"
 
 	"github.com/google/uuid"
 )
@@ -22,8 +23,10 @@ func main() {
 		rows = append(rows, scan(getter)...)
 	}
 
+	now := time.Now().UTC()
 	for idx, _ := range rows {
 		rows[idx].Id = uuid.New().String()
+		rows[idx].UpdatedAt = now
 	}
 
 	base := os.Getenv("SUPABASE_URL") + "/rest/v1/gpus"
