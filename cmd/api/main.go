@@ -138,7 +138,9 @@ func main() {
 				http.NotFound(w, req)
 				return
 			}
+			// /.well-known/* must 404: an HTML 200 there makes MCP clients think OAuth is required.
 			if strings.HasPrefix(req.URL.Path, "/mcp/") ||
+				strings.HasPrefix(req.URL.Path, "/.well-known/") ||
 				strings.HasPrefix(req.URL.Path, "/gpus") ||
 				strings.HasPrefix(req.URL.Path, "/docs/") {
 				http.NotFound(w, req)
