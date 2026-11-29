@@ -76,7 +76,8 @@ func parseNosana(r io.Reader) ([]GPU, error) {
 		totalFlops := float64(num) * flops / 1e12
 
 		newGpu := GPU{
-			_Id: m.Slug,
+			_Id:      m.Slug,
+			Location: "Global", // a market schedules jobs on any of its nodes worldwide
 
 			Name:              name,
 			Vram:              nosanaVramGB(m, num, name) / num * 1024,
