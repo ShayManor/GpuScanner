@@ -1,5 +1,7 @@
 # [GpuScanner](https://gpufindr.com)
 
+[![users](https://img.shields.io/endpoint?url=https://pantheos.app/api/analytics/badge/gpufindr)](https://gpufindr.com)
+
 A comprehensive GPU monitoring and blog automation system that tracks GPU availability and pricing across multiple cloud providers while generating automated blog content.
 
 https://gpufindr.com
