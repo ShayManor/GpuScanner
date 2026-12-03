@@ -259,6 +259,19 @@ function apply(){
   FILTERS.forEach(([id])=>{const v=$('#'+id).value.trim(); if(v) share.set(id,v);});
   history.replaceState(null,'',location.pathname+(share.toString()?'?'+share:''));
   render(true);
+  report(q);
+}
+
+// Filtering runs in the browser, so send each settled search to the API as a
+// one-row query: that request is what search analytics counts. The response is unused.
+let reportTimer, lastReport='';
+function report(q){
+  clearTimeout(reportTimer);
+  const p=new URLSearchParams({limit:'1'}); if(q) p.set('name',q);
+  FILTERS.forEach(([id])=>{const v=$('#'+id).value.trim(); if(v) p.set(id,v);});
+  const s=p.toString();
+  if(s==='limit=1'||s===lastReport) return;
+  reportTimer=setTimeout(()=>{lastReport=s; fetch(API+'?'+s,{keepalive:true}).catch(()=>{});},1500);
 }
 
 // ---------- render ----------
